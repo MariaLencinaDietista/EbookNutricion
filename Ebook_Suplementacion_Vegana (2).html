@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suplementación Vegana - María Lencina Tomás</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a472a;
+            --primary-light: #2d6a4f;
+            --secondary: #52b788;
+            --accent: #40916c;
+            --accent-light: #74c69d;
+            --bg-cream: #fafaf9;
+            --bg-warm: #f0f4f2;
+            --text-dark: #1b4332;
+            --text-body: #2d6a4f;
+            --gradient-green: linear-gradient(135deg, #1a472a 0%, #2d6a4f 50%, #40916c 100%);
+            --gradient-light: linear-gradient(135deg, #52b788 0%, #74c69d 100%);
+            --shadow-soft: 0 4px 25px rgba(27, 67, 50, 0.08);
+            --shadow-medium: 0 10px 40px rgba(27, 67, 50, 0.12);
+            --shadow-glow: 0 0 60px rgba(82, 183, 136, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-body);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* Cover Section */
+        .cover {
+            min-height: 100vh;
+            background: var(--gradient-green);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(82, 183, 136, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(82, 183, 136, 0.2) 0%, transparent 50%),
+                radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .cover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(to top, rgba(0,0,0,0.1), transparent);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -20px) rotate(2deg); }
+            50% { transform: translate(0, -40px) rotate(0deg); }
+            75% { transform: translate(-20px, -20px) rotate(-2deg); }
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            padding: 10px 28px;
+            border-radius: 100px;
+            color: white;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-weight: 500;
+        }
+
+        .cover h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            color: white;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.2);
+        }
+
+        .cover h1 span {
+            display: block;
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            font-weight: 300;
+            opacity: 0.9;
+            margin-top: 15px;
+            letter-spacing: 2px;
+        }
+
+        .cover-divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #74c69d, transparent);
+            margin: 40px auto;
+            border-radius: 2px;
+        }
+
+        .cover-author {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+
+        .cover-author strong {
+            display: block;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            opacity: 0.7;
+            z-index: 2;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-12px); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .nav-section {
+            background: linear-gradient(180deg, white 0%, var(--bg-cream) 100%);
+            padding: 80px 0;
+        }
+
+        .nav-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .nav-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .toc {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .toc-item {
+            background: white;
+            padding: 18px 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(45, 90, 39, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .toc-item:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .toc-item:hover .toc-number {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .toc-number {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        /* Intro Section */
+        .intro-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .intro-box {
+            background: var(--bg-cream);
+            border-radius: 20px;
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-green);
+        }
+
+        .intro-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .intro-box h2::before {
+            content: '';
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            margin-bottom: 28px;
+            line-height: 1.8;
+        }
+
+        .highlight-box {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(45, 90, 39, 0.05);
+        }
+
+        .highlight-box h3 {
+            color: var(--primary);
+            margin-bottom: 18px;
+            font-size: 1.25rem;
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .audience-item {
+            background: var(--gradient-green);
+            color: white;
+            padding: 16px 22px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: transform 0.3s ease;
+        }
+
+        .audience-item:hover {
+            transform: scale(1.02);
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 12px 0;
+            padding-left: 38px;
+            position: relative;
+        }
+
+        .checklist li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Chapter Styles */
+        .chapter {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .chapter:nth-child(even) {
+            background: white;
+        }
+
+        .chapter:nth-child(odd) {
+            background: linear-gradient(180deg, var(--bg-cream) 0%, white 50%, var(--bg-cream) 100%);
+        }
+
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .chapter-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(45, 90, 39, 0.2);
+        }
+
+        .chapter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--primary);
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .chapter-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-body);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(45, 90, 39, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .content-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--secondary);
+            position: relative;
+        }
+
+        .content-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .content-card h4 {
+            color: var(--primary-light);
+            font-size: 1.15rem;
+            margin: 30px 0 18px;
+            font-weight: 600;
+        }
+
+        .content-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .content-card li {
+            padding: 10px 0;
+            padding-left: 28px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .content-card li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        .bullet-list li::before {
+            content: '◆';
+            color: var(--accent);
+            font-size: 0.7rem;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            padding: 25px 30px;
+            border-radius: 16px;
+            margin: 25px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+        }
+
+        .info-box.warning {
+            background: linear-gradient(135deg, #fff8f0 0%, #fff3e8 100%);
+            border: 1px solid rgba(255, 111, 0, 0.15);
+        }
+
+        .info-box.warning::before {
+            background: linear-gradient(180deg, var(--accent) 0%, var(--accent-light) 100%);
+        }
+
+        .info-box.success {
+            background: linear-gradient(135deg, #f0faf4 0%, #e8f5ec 100%);
+            border: 1px solid rgba(45, 90, 39, 0.15);
+        }
+
+        .info-box.success::before {
+            background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .info-box.info {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e8f0fc 100%);
+            border: 1px solid rgba(33, 150, 243, 0.15);
+        }
+
+        .info-box.info::before {
+            background: linear-gradient(180deg, #2196F3 0%, #64B5F6 100%);
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05rem;
+        }
+
+        .info-box.warning .info-box-title {
+            color: #d84315;
+        }
+
+        .info-box.success .info-box-title {
+            color: var(--primary);
+        }
+
+        .info-box.info .info-box-title {
+            color: #1565C0;
+        }
+
+        /* Tables */
+        .food-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 25px 0;
+            font-size: 0.95rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .food-table th {
+            background: var(--gradient-green);
+            color: white;
+            padding: 18px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .food-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(45, 90, 39, 0.08);
+            background: white;
+            transition: background 0.2s;
+        }
+
+        .food-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .food-table tr:nth-child(even) td {
+            background: var(--bg-cream);
+        }
+
+        .food-table tr:hover td {
+            background: var(--bg-warm);
+        }
+
+        /* Diet Example */
+        .diet-example {
+            background: var(--bg-warm);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+        }
+
+        .diet-example h4 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .meal {
+            margin-bottom: 20px;
+            padding-left: 20px;
+            border-left: 3px solid var(--secondary);
+        }
+
+        .meal-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .meal-items {
+            font-size: 0.95rem;
+            color: var(--text-body);
+        }
+
+        .meal-total {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Section Divider */
+        .section-divider {
+            text-align: center;
+            padding: 40px 0;
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .section-divider h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 25px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(45, 90, 39, 0.08);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .summary-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-medium);
+            border-color: var(--secondary);
+        }
+
+        .summary-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .summary-card:hover .summary-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .summary-card h4 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        /* Myths Section */
+        .myths-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--bg-cream) 0%, white 100%);
+        }
+
+        .myth-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            border: 1px solid rgba(45, 90, 39, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .myth-card:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .myth-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+        }
+
+        .myth-content h4 {
+            color: #c62828;
+            margin-bottom: 10px;
+        }
+
+        .myth-content p {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Conclusion */
+        .conclusion-section {
+            padding: 80px 0;
+            background: var(--gradient-green);
+            color: white;
+            text-align: center;
+        }
+
+        .conclusion-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .conclusion-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .conclusion-section p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .key-points {
+            list-style: none;
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .key-points li {
+            padding: 15px 0;
+            padding-left: 35px;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .key-points li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--accent-light);
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a3a18;
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .footer-author {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .footer-title {
+            font-weight: 300;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cover h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cover h1 span {
+                font-size: 1.3rem;
+            }
+            
+            .chapter-title {
+                font-size: 1.8rem;
+            }
+            
+            .intro-box {
+                padding: 30px 20px;
+            }
+            
+            .content-card {
+                padding: 25px 20px;
+            }
+            
+            .toc {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .cover {
+                min-height: auto;
+                page-break-after: always;
+            }
+            
+            .chapter {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cover -->
+    <section class="cover">
+        <div class="cover-content">
+            <div class="cover-badge">Ebook Educativo</div>
+            <h1>
+                Suplementación Vegana
+                <span>Todo lo que necesitas saber</span>
+            </h1>
+            <div class="cover-divider"></div>
+            <div class="cover-author">
+                <strong>María Lencina Tomás</strong>
+                Dietista especializada en nutrición basada en plantas | Formación en Bioquímica
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Table of Contents -->
+    <nav class="nav-section">
+        <div class="container">
+            <div class="nav-header">
+                <h2>Índice</h2>
+            </div>
+            <div class="toc">
+                <a href="#introduccion" class="toc-item"><span class="toc-number">01</span> Introducción</a>
+                <a href="#b12" class="toc-item"><span class="toc-number">02</span> Vitamina B12</a>
+                <a href="#omega3" class="toc-item"><span class="toc-number">03</span> Omega-3 (EPA y DHA)</a>
+                <a href="#hierro" class="toc-item"><span class="toc-number">04</span> Hierro</a>
+                <a href="#vitamina-d" class="toc-item"><span class="toc-number">05</span> Vitamina D</a>
+                <a href="#calcio" class="toc-item"><span class="toc-number">06</span> Calcio</a>
+                <a href="#proteinas" class="toc-item"><span class="toc-number">07</span> Proteínas</a>
+                <a href="#zinc" class="toc-item"><span class="toc-number">08</span> Zinc</a>
+                <a href="#yodo" class="toc-item"><span class="toc-number">09</span> Yodo</a>
+                <a href="#magnesio" class="toc-item"><span class="toc-number">10</span> Magnesio</a>
+                <a href="#selenio" class="toc-item"><span class="toc-number">11</span> Selenio</a>
+                <a href="#estrategias" class="toc-item"><span class="toc-number">12</span> Estrategias Prácticas</a>
+                <a href="#mitos" class="toc-item"><span class="toc-number">13</span> Mitos y Realidades</a>
+                <a href="#conclusion" class="toc-item"><span class="toc-number">14</span> Conclusión</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Introduction -->
+    <section id="introduccion" class="intro-section">
+        <div class="container">
+            <div class="intro-box">
+                <h2>¿Por qué este ebook es importante para ti?</h2>
+                <p class="intro-text">
+                    La alimentación basada en plantas ha demostrado ser saludable, sostenible y ética, pero también requiere un enfoque bien planificado para asegurar la obtención de todos los nutrientes esenciales. Uno de los mayores mitos es que una dieta basada en plantas "no es suficiente" o que "los suplementos son imprescindibles para todos los veganos".
+                </p>
+                <p class="intro-text">
+                    Si bien es cierto que algunos nutrientes pueden ser más difíciles de obtener en una alimentación 100% vegetal, con el conocimiento adecuado y las herramientas correctas, es completamente posible llevar una dieta equilibrada sin carencias.
+                </p>
+                <p class="intro-text">
+                    Este ebook está diseñado para responder a las preguntas más comunes sobre la suplementación en el veganismo. Aprenderás qué nutrientes requieren especial atención, cuándo es necesario suplementar y cómo elegir los mejores productos veganos disponibles en el mercado.
+                </p>
+
+                <div class="highlight-box">
+                    <h3>¿Para quién es este ebook?</h3>
+                    <div class="audience-grid">
+                        <div class="audience-item">Personas veganas o en transición al veganismo</div>
+                        <div class="audience-item">Deportistas veganos que buscan optimizar su rendimiento</div>
+                        <div class="audience-item">Familias con alimentación basada en plantas</div>
+                        <div class="audience-item">Profesionales de la salud y nutrición</div>
+                    </div>
+                </div>
+
+                <h3>¿Qué encontrarás en este ebook?</h3>
+                <ul class="checklist">
+                    <li>Nutrientes clave como la vitamina B12, el omega-3, el hierro o la vitamina D, entre otros.</li>
+                    <li>Estrategias para optimizar su ingesta a través de la dieta y, cuando sea necesario, mediante suplementación.</li>
+                    <li>Criterios para elegir suplementos de calidad y evitar errores comunes.</li>
+                    <li>Aplicaciones prácticas en diferentes contextos: población general, deporte, embarazo o infancia.</li>
+                    <li>Análisis crítico de los principales mitos asociados a la alimentación vegana.</li>
+                </ul>
+                <p class="intro-text" style="margin-top: 30px; font-style: italic; color: var(--primary);">
+                    Al final de este ebook, tendrás la confianza y la información necesaria para tomar decisiones informadas sobre tu salud y bienestar. ¡Vamos a ello!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vitamin B12 -->
+    <section id="b12" class="chapter">
+        <div class="container">
+            <div class="chapter-header">
+                <span class="chapter-number">Capítulo 02</span>
+                <h2 class="chapter-title">Vitamina B12</h2>
+                <p class="chapter-subtitle">El nutriente más crítico en una dieta vegana</p>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Por qué es importante la B12?</h3>
+                <p>La vitamina B12 (cobalamina) es esencial para diversas funciones vitales en el cuerpo. Algunas de sus principales funciones incluyen:</p>
+                <ul>
+                    <li><strong>Producción de glóbulos rojos:</strong> Previene la anemia megaloblástica.</li>
+                    <li><strong>Función neurológica:</strong> Mantiene la salud del sistema nervioso y previene trastornos neurológicos.</li>
+                    <li><strong>Síntesis de ADN:</strong> Es clave para la división celular y el crecimiento.</li>
+                    <li><strong>Metabolismo energético:</strong> Participa en la conversión de alimentos en energía.</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3>Consecuencias de la deficiencia</h3>
+                <p>Una deficiencia prolongada de B12 puede provocar:</p>
+                <ul class="bullet-list">
+                    <li>Anemia megaloblástica (fatiga, debilidad, palidez)</li>
+                    <li>Neuropatía (hormigueo en manos y pies, problemas de equilibrio)</li>
+                    <li>Deterioro cognitivo (dificultad para concentrarse, pérdida de memoria)</li>
+                    <li>Depresión, ansiedad y cambios de humor</li>
+                </ul>
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠ Importante</div>
+                    Los síntomas pueden tardar años en aparecer, pero una deficiencia prolongada puede causar daños irreversibles en el sistema nervioso.
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Fuentes veganas de B12</h3>
+                <p>A diferencia de otros nutrientes, la vitamina B12 no se encuentra en alimentos vegetales de manera natural, ya que es producida por bacterias.</p>
+                <h4>Principales fuentes en una dieta vegana:</h4>
+                <ul class="bullet-list">
+                    <li>Alimentos fortificados (leches y yogures vegetales, cereales, sucedáneos veganos, levadura nutricional con B12 añadida)</li>
+                    <li>Suplementos de vitamina B12</li>
+                </ul>
+                <div class="info-box info">
+                    <div class="info-box-title">💡 Sabías que...</div>
+                    Los alimentos de origen animal contienen B12 porque los animales reciben suplementos en su alimentación (piensos fortificados), por lo que la suplementación es una práctica común en la producción de carne y lácteos.
+                </div>
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠ Atención</div>
+                    Los alimentos fermentados o algas como la espirulina NO son fuentes confiables de B12 activa para el cuerpo humano.
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Es necesario suplementar?</h3>
+                <p><strong>Sí</strong>, todas las personas que siguen una dieta basada en plantas deberían suplementar B12. Incluso los vegetarianos pueden beneficiarse de la suplementación, ya que los productos lácteos y los huevos no contienen suficiente cantidad para cubrir las necesidades diarias.</p>
+                <p>Además, se recomienda la suplementación de B12 en personas mayores de 50-60 años, independientemente de su dieta, ya que con la edad disminuye la capacidad de absorción de esta vitamina.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Dosis recomendada y mejores suplementos</h3>
+                <h4>Formas de B12 en suplementos:</h4>
+                <ul>
+                    <li><strong>Cianocobalamina:</strong> Forma más estable y recomendada para la mayoría de las personas.</li>
+                    <li><strong>Metilcobalamina:</strong> Forma activa, aunque menos estable. Puede ser útil en ciertos casos.</li>
+                </ul>
+
+                <h4>Dosis recomendada (según la OMS y la Vegan Society):</h4>
+                <ul class="bullet-list">
+                    <li>250-500 mcg al día O</li>
+                    <li>2000-2500 mcg una vez a la semana</li>
+                </ul>
+
+                <h4>Mejores formatos:</h4>
+                <ul class="bullet-list">
+                    <li>Tabletas o cápsulas sublinguales</li>
+                    <li>Spray bucal</li>
+                    <li>Gotas líquidas (para niños o personas con problemas de absorción)</li>
+                </ul>
+
+                <div class="info-box success">
+                    <div class="info-box-title">✓ Importante</div>
+                    La B12 es una vitamina hidrosoluble, por lo que no hay riesgo de toxicidad en dosis recomendadas. El exceso se elimina por la orina.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Omega-3 -->
+    <section id="omega3" class="chapter">
+        <div class="container">
+            <div class="chapter-header">
+                <span class="chapter-number">Capítulo 03</span>
+                <h2 class="chapter-title">Omega-3 (EPA y DHA)</h2>
+                <p class="chapter-subtitle">Ácidos grasos esenciales para el cerebro y el corazón</p>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Por qué es importante el Omega-3?</h3>
+                <p>Los ácidos grasos Omega-3 son esenciales para diversas funciones en el cuerpo, especialmente en la salud cardiovascular y cerebral. Existen tres tipos principales de Omega-3:</p>
+                <ul>
+                    <li><strong>ALA (Ácido Alfa-Linolénico):</strong> Presente en fuentes vegetales como semillas de chía y lino.</li>
+                    <li><strong>EPA (Ácido Eicosapentaenoico):</strong> Beneficioso para la inflamación y la salud del corazón.</li>
+                    <li><strong>DHA (Ácido Docosahexaenoico):</strong> Fundamental para el cerebro y la función ocular.</li>
+                </ul>
+                <div class="info-box info">
+                    <div class="info-box-title">💡 El problema</div>
+                    El cuerpo humano convierte el ALA en EPA y DHA en una cantidad muy limitada, por lo que los veganos pueden beneficiarse de una suplementación directa con EPA y DHA.
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Consecuencias de la deficiencia</h3>
+                <ul class="bullet-list">
+                    <li>Aumento del riesgo de enfermedades cardiovasculares</li>
+                    <li>Problemas de memoria y concentración</li>
+                    <li>Sequedad ocular y problemas de visión</li>
+                    <li>Inflamación crónica y dolores articulares</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3>Fuentes veganas de Omega-3</h3>
+                <ul>
+                    <li><strong>ALA:</strong> Semillas de lino, chía, cáñamo y nueces.</li>
+                    <li><strong>EPA y DHA:</strong> Microalgas (única fuente vegana directa).</li>
+                </ul>
+                <p>Aunque las semillas y frutos secos aportan ALA, la conversión a EPA y DHA es baja (menos del 10%). Para quienes no quieran suplementar, es fundamental asegurar un consumo elevado de ALA en la dieta.</p>
+
+                <h4>Ejemplo de consumo diario de ALA:</h4>
+                <ul class="bullet-list">
+                    <li>2 cucharadas de semillas de lino molidas (30 g) → Aportan unos 5 g de ALA</li>
+                    <li>1 cucharada de semillas de chía (15 g) → Aportan 3 g de ALA</li>
+                    <li>Un puñado de nueces (30 g) → Aporta 2 g de ALA</li>
+                </ul>
+                <p>Esto sumaría aproximadamente 10 g de ALA diarios, lo que podría proporcionar cantidades suficientes de EPA y DHA tras la conversión, aunque sigue siendo menos eficiente que un suplemento de microalgas.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Es necesario suplementar?</h3>
+                <p>Solo para quienes no consumen regularmente fuentes de ALA en grandes cantidades. La suplementación con DHA y EPA de origen vegetal (microalgas) es la opción más efectiva para asegurar niveles adecuados.</p>
+
+                <h4>Dosis recomendada:</h4>
+                <p>250-500 mg de DHA y EPA combinados al día (recomendación general).</p>
+
+                <h4>Mejores formatos:</h4>
+                <ul class="bullet-list">
+                    <li>Cápsulas de aceite de microalgas</li>
+                    <li>Líquidos de aceite de algas (opción para quienes prefieren evitar cápsulas)</li>
+                </ul>
+
+                <div class="info-box success">
+                    <div class="info-box-title">✓ Ventaja vegana</div>
+                    Algunos aceites de pescado pueden contener metales pesados debido a la contaminación de los océanos. Sin embargo, los suplementos de aceite de microalgas son seguros, ya que se cultivan en condiciones controladas sin riesgo de contaminación.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Iron -->
+    <section id="hierro" class="chapter">
+        <div class="container">
+            <div class="chapter-header">
+                <span class="chapter-number">Capítulo 04</span>
+                <h2 class="chapter-title">Hierro</h2>
+                <p class="chapter-subtitle">El mineral del oxígeno y la energía</p>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Por qué es importante el hierro?</h3>
+                <p>El hierro es un mineral esencial que desempeña un papel clave en:</p>
+                <ul>
+                    <li><strong>Transporte de oxígeno:</strong> Forma parte de la hemoglobina, que transporta oxígeno a todas las células del cuerpo.</li>
+                    <li><strong>Producción de energía:</strong> Es fundamental en el metabolismo energético.</li>
+                    <li><strong>Función cognitiva:</strong> Impacta la memoria y la concentración.</li>
+                    <li><strong>Sistema inmunológico:</strong> Ayuda a combatir infecciones.</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3>Consecuencias de la deficiencia</h3>
+                <ul class="bullet-list">
+                    <li>Anemia ferropénica (fatiga, debilidad, palidez)</li>
+                    <li>Dificultad para concentrarse y menor rendimiento cognitivo</li>
+                    <li>Aumento de la susceptibilidad a infecciones</li>
+                    <li>Caída del cabello y fragilidad en las uñas</li>
+                    <li>Sensación constante de frío</li>
+                </ul>
+                <div class="info-box info">
+                    <div class="info-box-title">💡 Dato importante</div>
+                    Las personas veganas y vegetarianas deben prestar especial atención a su consumo de hierro, ya que el hierro de origen vegetal (no hemo) tiene una absorción más baja que el hierro de origen animal (hemo).
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Fuentes veganas de hierro</h3>
+                <p><em>Contenido por cada 100 g:</em></p>
+                <table class="food-table">
+                    <thead>
+                        <tr>
+                            <th>Alimento</th>
+                            <th>Hierro (mg)</th>
+                            <th>Alimento</th>
+                            <th>Hierro (mg)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Semillas de sésamo</td>
+                            <td>14,6</td>
+                            <td>Cacao en polvo sin azúcar</td>
+                            <td>13,9</td>
+                        </tr>
+                        <tr>
+                            <td>Semillas de calabaza</td>
+                            <td>8,8</td>
+                            <td>Copos de avena</td>
+                            <td>4,7</td>
+                        </tr>
+                        <tr>
+                            <td>Tofu firme</td>
+                            <td>5,4</td>
+                            <td>Almendras</td>
+                            <td>3,7</td>
+                        </tr>
+                        <tr>
+                            <td>Anacardos</td>
+                            <td>6,0</td>
+                            <td>Pan integral</td>
+                            <td>2,5</td>
+                        </tr>
+                        <tr>
+                            <td>Lentejas cocidas</td>
+                            <td>3,3</td>
+                            <td>Espinacas crudas</td>
+                            <td>2,7</td>
+                        </tr>
+                        <tr>
+                            <td>Garbanzos cocidos</td>
+                            <td>2,9</td>
+                            <td>Quinoa cocida</td>
+                            <td>1,5</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="info-box info" style="margin-top: 15px;"><strong>Fuente:</strong> USDA Food Data Central</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Ejemplo de dieta diaria para alcanzar la DDR de hierro</h3>
+                
+                <div class="diet-example">
+                    <h4>👨 Ejemplo para hombre (8-10 mg/día)</h4>
+                    <div class="meal">
+                        <div class="meal-title">Desayuno:</div>
+                        <div class="meal-items">50g de copos de avena con 200ml de leche de soja fortificada y 1 cucharada de semillas de chía (2,5 mg). 1 puñado de almendras (3,7 mg).</div>
+                    </div>
+                    <div class="meal">
+                        <div class="meal-title">Almuerzo:</div>
+                        <div class="meal-items">2 rebanadas de pan integral con hummus y espinacas (4 mg).</div>
+                    </div>
+                    <div class="meal">
+                        <div class="meal-title">Comida:</div>
+                        <div class="meal-items">Ensalada de quinoa (150g), garbanzos (100g), pimiento rojo y zumo de limón (4,5 mg).</div>
+                    </div>
+                    <div class="meal">
+                        <div class="meal-title">Merienda:</div>
+                        <div class="meal-items">Un puñado de anacardos y pasas (3 mg).</div>
+                    </div>
+                    <div class="meal">
+                        <div class="meal-title">Cena:</div>
+                        <div class="meal-items">Revuelto de tofu (100g) (5,4 mg).</div>
+                    </div>
+                    <div class="meal-total">Total: 18 mg de hierro</div>
+                </div>
+
+                <div class="diet-example">
+                    <h4>👩 Ejemplo para mujer (18 mg/día)</h4>
+                    <div class="meal">
+                        <div class="meal-title">Desayuno:</div>
+                        <div class="meal-items">50g de copos de avena con 1 cucharada de semillas de chía y 1 cucharada de cacao puro (5 mg). 1 puñado de pistachos (4 mg).</div>
+                    </div>
+                    <div class="meal">
+                        <div class="meal-title">Almuerzo:</div>
+                        <div class="meal-items">2 tostadas de pan integral con tahini y dátiles (5 mg).</div>
+                    </div>
+                    <div class="meal">
+                        <div class="meal-title">Comida:</div>
+                        <div class="meal-items">Ensalada de lentejas (150g) con pimiento rojo, espinacas y limón (6 mg).</div>
+                    </div>
+                    <div class="meal">
+                        <div class="meal-title">Merienda:</div>
+                        <div class="meal-items">Un puñado de anacardos e higos secos (3 mg).</div>
+                    </div>
+                    <div class="meal">
+                        <div class="meal-title">Cena:</div>
+                        <div class="meal-items">Salteado de tempeh (100g) con brócoli y quinoa (4 mg).</div>
+                    </div>
+                    <div class="meal-total">Total: 22 mg de hierro</div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Cómo mejorar la absorción del hierro</h3>
+                <ul class="bullet-list">
+                    <li><strong>Combinar con vitamina C:</strong> Aumenta significativamente la absorción del hierro no hemo. Ejemplo: Comer lentejas con pimiento rojo, exprimir limón en aderezos de ensaladas o elegir frutas como las fresas, el kiwi, la naranja o las mandarinas en el postre.</li>
+                </ul>
+                <div class="info-box warning">
+                    <div class="info-box-title">⚡ Evitar inhibidores en la misma comida:</div>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>Café, té, cacao y vino tinto contienen taninos que reducen la absorción de hierro.</li>
+                        <li>El calcio (leches vegetales fortificadas, suplementos) compite con el hierro por la absorción intestinal.</li>
+                    </ul>
+                </div>
+                <p>Usar utensilios de hierro fundido para cocinar: Algunos estudios han demostrado que cocinar en sartenes u ollas de hierro puede aumentar la cantidad de hierro en los alimentos, aunque la diferencia no es significativa.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Es necesario suplementar?</h3>
+                <p><strong>Depende.</strong> La suplementación de hierro sólo es necesaria si se confirma una deficiencia mediante análisis de sangre. Tomar suplementos sin necesitarlos puede provocar sobrecarga de hierro, lo que puede ser perjudicial para la salud.</p>
+                <p>Una dieta basada en plantas variada y bien planificada cubrirá los requerimientos diarios de hierro sin problema.</p>
+
+                <h4>Personas con mayor riesgo de deficiencia:</h4>
+                <ul class="bullet-list">
+                    <li>Mujeres en edad fértil con menstruaciones abundantes</li>
+                    <li>Embarazadas y lactantes</li>
+                    <li>Deportistas de alto rendimiento (especialmente corredores)</li>
+                    <li>Personas con enfermedades digestivas que afectan la absorción (como celiaquía)</li>
+                </ul>
+
+                <h4>Dosis diaria recomendada:</h4>
+                <ul class="bullet-list">
+                    <li>Hombres adultos y mujeres postmenopáusicas: 8-10 mg/día</li>
+                    <li>Mujeres en edad fértil: 18 mg/día</li>
+                    <li>Mujeres embarazadas: 27 mg/día</li>
+                </ul>
+
+                <h4>Mejores formatos de suplemento:</h4>
+                <ul class="bullet-list">
+                    <li>Sulfato ferroso: Común y económico, pero puede causar malestar digestivo</li>
+                    <li>Gluconato o bisglicinato de hierro: Mejor tolerado y con menos efectos secundarios</li>
+                    <li>Hierro líquido: Buena opción para quienes tienen problemas digestivos</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠ Recordatorio</div>
+                    Recuerda, es recomendable tomar el hierro con vitamina C para mejorar su absorción y evitar tomarlo junto con calcio o café/té.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vitamin D -->
+    <section id="vitamina-d" class="chapter">
+        <div class="container">
+            <div class="chapter-header">
+                <span class="chapter-number">Capítulo 05</span>
+                <h2 class="chapter-title">Vitamina D</h2>
+                <p class="chapter-subtitle">La vitamina del sol</p>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Por qué es importante la Vitamina D?</h3>
+                <p>La vitamina D es una vitamina liposoluble que desempeña un papel fundamental en diversas funciones del organismo, entre ellas:</p>
+                <ul>
+                    <li><strong>Salud ósea:</strong> Regula la absorción del calcio y el fósforo, previniendo la osteoporosis.</li>
+                    <li><strong>Sistema inmunológico:</strong> Contribuye a la respuesta inmune y puede reducir el riesgo de infecciones.</li>
+                    <li><strong>Función muscular:</strong> Mejora la fuerza y previene la debilidad muscular.</li>
+                    <li><strong>Salud cardiovascular:</strong> Puede reducir el riesgo de enfermedades del corazón.</li>
+                </ul>
+                <p>El cuerpo humano puede sintetizar vitamina D a través de la exposición a la luz solar, pero en muchas regiones del mundo, la exposición adecuada al sol no es suficiente durante todo el año.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Consecuencias de la deficiencia</h3>
+                <ul class="bullet-list">
+                    <li>Fragilidad ósea, aumentando el riesgo de fracturas y osteoporosis</li>
+                    <li>Fatiga y debilidad muscular</li>
+                    <li>Mayor susceptibilidad a infecciones</li>
+                    <li>Alteraciones en el estado de ánimo, incluyendo depresión</li>
+                </ul>
+                <div class="info-box info">
+                    <div class="info-box-title">💡 Dato importante</div>
+                    Las personas veganas tienen un mayor riesgo de deficiencia de vitamina D, ya que las principales fuentes dietéticas de esta vitamina son de origen animal (pescados grasos, yema de huevo, lácteos).
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Fuentes veganas de vitamina D</h3>
+                <ul class="bullet-list">
+                    <li><strong>Exposición solar:</strong> De 10 a 30 minutos al día en brazos y rostro sin protector solar (dependiendo de la latitud y estación del año)</li>
+                    <li><strong>Alimentos fortificados:</strong> Leches vegetales, yogures y cereales enriquecidos con vitamina D</li>
+                    <li><strong>Setas expuestas al sol:</strong> Algunas variedades como los champiñones pueden generar vitamina D2 cuando se exponen a la luz UV</li>
+                    <li><strong>Suplementos:</strong> La mejor fuente para asegurar niveles adecuados cuando la exposición solar es insuficiente</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Es necesario suplementar?</h3>
+                <p>La suplementación de vitamina D no es obligatoria en todos los casos, ya que la mayoría de personas pueden obtener suficiente a través de la exposición solar y alimentos fortificados. Sin embargo, hay ciertos grupos que pueden beneficiarse de la suplementación:</p>
+                <ul class="bullet-list">
+                    <li>Personas con poca exposición solar (invierno, trabajo en interiores, uso frecuente de protector solar)</li>
+                    <li>Personas con piel oscura (la melanina reduce la síntesis de vitamina D)</li>
+                    <li>Mayores de 60 años (su piel produce menos vitamina D con la edad)</li>
+                    <li>Personas con enfermedades que afectan la absorción (enfermedad celíaca, enfermedad inflamatoria intestinal)</li>
+                </ul>
+                <p>Antes de suplementar, lo ideal es realizar un análisis de sangre para comprobar los niveles de vitamina D.</p>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠ Precaución</div>
+                    Al ser una vitamina liposoluble, la vitamina D se acumula en el organismo, por lo que un exceso puede ser tóxico y causar hipercalcemia (niveles elevados de calcio en la sangre), lo que puede provocar problemas renales y cardiovasculares.
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Dosis recomendada y mejores suplementos</h3>
+                <h4>Dosis diaria recomendada:</h4>
+                <ul class="bullet-list">
+                    <li>600 UI (15 mcg) para adultos hasta 70 años</li>
+                    <li>800 UI (20 mcg) para mayores de 70 años</li>
+                </ul>
+
+                <h4>Mejores formatos de suplemento:</h4>
+                <ul class="bullet-list">
+                    <li>Vitamina D2 (ergocalciferol): Fuente vegana, aunque menos efectiva en elevar los niveles sanguíneos</li>
+                    <li>Vitamina D3 (colecalciferol) de origen vegetal (liquen): Más efectiva y mejor absorbida</li>
+                </ul>
+
+                <div class="info-box info">
+                    <div class="info-box-title">💡 Consejo</div>
+                    La vitamina D es liposoluble, por lo que se recomienda tomarla con una comida que contenga grasas saludables para mejorar su absorción. Si decides suplementar, hazlo bajo supervisión y revisa tus niveles en sangre para evitar una sobredosis.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider">
+        <h3>Continuamos con más nutrientes esenciales</h3>
+        <p>Calcio, Proteínas, Zinc, Yodo, Magnesio y Selenio</p>
+    </div>
+
+    <!-- Calcium -->
+    <section id="calcio" class="chapter">
+        <div class="container">
+            <div class="chapter-header">
+                <span class="chapter-number">Capítulo 06</span>
+                <h2 class="chapter-title">Calcio</h2>
+                <p class="chapter-subtitle">El mineral de los huesos y dientes fuertes</p>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Por qué es importante el calcio?</h3>
+                <p>El calcio es un mineral fundamental en el cuerpo humano y desempeña diversas funciones clave:</p>
+                <ul>
+                    <li><strong>Salud ósea y dental:</strong> Es el componente principal de los huesos y dientes.</li>
+                    <li><strong>Contracción muscular:</strong> Es esencial para el funcionamiento adecuado de los músculos, incluido el corazón.</li>
+                    <li><strong>Transmisión nerviosa:</strong> Participa en la comunicación entre las células nerviosas.</li>
+                    <li><strong>Coagulación sanguínea:</strong> Ayuda a regular el proceso de coagulación.</li>
+                </ul>
+                <p>Más del 99% del calcio en el cuerpo se encuentra en los huesos y dientes, por lo que un consumo inadecuado puede afectar la densidad ósea a largo plazo.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Consecuencias de la deficiencia</h3>
+                <ul class="bullet-list">
+                    <li>Osteopenia y osteoporosis (pérdida de densidad ósea y mayor riesgo de fracturas)</li>
+                    <li>Calambres y debilidad muscular</li>
+                    <li>Entumecimiento y hormigueo en las extremidades</li>
+                    <li>Problemas dentales, como mayor propensión a caries y fragilidad en los dientes</li>
+                    <li>Mayor riesgo de hipertensión y enfermedades cardiovasculares</li>
+                </ul>
+                <div class="info-box info">
+                    <div class="info-box-title">💡 Nota</div>
+                    La deficiencia de calcio puede desarrollarse lentamente a lo largo de los años y generalmente no presenta síntomas evidentes hasta que la densidad ósea ya está comprometida.
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Fuentes veganas de calcio</h3>
+                <p><em>Contenido por cada 100 g:</em></p>
+                <table class="food-table">
+                    <thead>
+                        <tr>
+                            <th>Alimento</th>
+                            <th>Calcio (mg)</th>
+                            <th>Alimento</th>
+                            <th>Calcio (mg)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Semillas de amapola</td>
+                            <td>1438</td>
+                            <td>Semillas de chía</td>
+                            <td>631</td>
+                        </tr>
+                        <tr>
+                            <td>Tahini (pasta de sésamo)</td>
+                            <td>426</td>
+                            <td>Tofu fortificado</td>
+                            <td>350-500</td>
+                        </tr>
+                        <tr>
+                            <td>Almendras</td>
+                            <td>250</td>
+                            <td>Col rizada (kale)</td>
+                            <td>150</td>
+                        </tr>
+                        <tr>
+                            <td>Higos secos</td>
+                            <td>162</td>
+                            <td>Acelgas</td>
+                            <td>100</td>
+                        </tr>
+                        <tr>
+                            <td>Brócoli</td>
+                            <td>47</td>
+                            <td>Garbanzos cocidos</td>
+                            <td>49</td>
+                        </tr>
+                        <tr>
+                            <td>Bebidas vegetales fortificadas</td>
+                            <td>120-180 por vaso</td>
+                            <td>Quinoa cocida</td>
+                            <td>17</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="info-box info" style="margin-top: 15px;">
+                    <div class="info-box-title">💡 Importante</div>
+                    No todos los vegetales con calcio son igual de aprovechables. Algunas verduras como las espinacas tienen calcio, pero su absorción es baja debido a su alto contenido en oxalatos.
+                </div>
+                <p class="info-box info"><strong>Fuente:</strong> USDA Food Data Central</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Ejemplo de dieta diaria para alcanzar la DDR de calcio</h3>
+                
+                <div class="diet-example">
+                    <h4>👨 Ejemplo para hombre (1000 mg/día)</h4>
+                    <div class="meal">
+                        <div class="meal-title">Desayuno:</div>
+                        <div class="meal-items">1 vaso de bebida de soja fortificada (250ml) → 180mg. 30g de almendras → 75mg. 2 rebanadas de pan integral con tahini → 150mg.</div>
+                    </div>
+                    <div class="meal">
+                        <div class="meal-title">Almuerzo:</div>
+                        <div class="meal-items">Ensalada de kale (100g) con garbanzos (100g) y aderezo de limón → 200mg.</div>
+                    </div>
+                    <div class="meal">
+                        <div class="meal-title">Comida:</div>
+                        <div class="meal-items">Tofu fortificado (150g) con arroz integral y verduras → 400mg.</div>
+                    </div>
+                    <div class="meal">
+                        <div class="meal-title">Merienda:</div>
+                        <div class="meal-items">1 naranja → 40mg.</div>
+                    </div>
+                    <div class="meal">
+                        <div class="meal-title">Cena:</div>
+                        <div class="meal-items">Salteado de brócoli (100g) con quinoa (100g) → 100mg.</div>
+                    </div>
+                    <div class="meal-total">Total: 1145 mg de calcio</div>
+                </div>
+
+                <div class="diet-example">
+                    <h4>👩 Ejemplo para mujer (1000-1200 mg/día)</h4>
+                    <div class="meal">
+                        <div class="meal-title">Desayuno:</div>
+                        <div class="meal-items">1 vaso de bebida de almendras fortificada (250ml) → 150mg. 2 tostadas de pan integral con tahini → 150mg.</div>
+                    </div>
+                    <div class="meal">
+                        <div class="meal-title">Almuerzo:</div>
+                        <div class="meal-items">Ensalada de col rizada (kale) con higos secos (50g) y semillas de amapola (10g) → 300mg.</div>
+                    </div>
+                    <div class="meal">
+                        <div class="meal-title">Comida:</div>
+                        <div class="meal-items">150g de tofu fortificado con verduras salteadas → 400mg.</div>
+                    </div>
+                    <div class="meal">
+                        <div class="meal-title">Merienda:</div>
+                        <div class="meal-items">Un puñado de almendras (30g) → 75mg.</div>
+                    </div>
+                    <div class="meal">
+                        <div class="meal-title">Cena:</div>
+                        <div class="meal-items">Puré de garbanzos (100g) con brócoli (100g) y quinoa (100g) → 140mg.</div>
+                    </div>
+                    <div class="meal-total">Total: 1215 mg de calcio</div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Factores que afectan la absorción del calcio</h3>
+                <ul class="bullet-list">
+                    <li><strong>Vitamina D:</strong> Es clave para la absorción del calcio en los intestinos. Si hay deficiencia de vitamina D, el cuerpo absorberá menos calcio.</li>
+                    <li><strong>Oxalatos y fitatos:</strong> Presentes en algunos vegetales como las espinacas, reducen la absorción del calcio.</li>
+                    <li><strong>Exceso de sodio y cafeína:</strong> Puede aumentar la excreción de calcio por la orina.</li>
+                </ul>
+                <p>Para mejorar la absorción del calcio, se recomienda consumir fuentes de vitamina D y reducir el consumo de sodio en exceso.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Es necesario suplementar?</h3>
+                <p>La suplementación de calcio no suele ser necesaria si se mantiene una alimentación equilibrada con fuentes adecuadas. Sin embargo, puede ser útil en ciertos casos:</p>
+                <ul class="bullet-list">
+                    <li>Personas con osteoporosis o riesgo de fracturas</li>
+                    <li>Mujeres postmenopáusicas con baja ingesta de calcio</li>
+                    <li>Personas con intolerancia a fuentes vegetales de calcio o enfermedades digestivas que afectan su absorción</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠ Precaución</div>
+                    Al ser un mineral que se deposita en los tejidos, un exceso de calcio puede aumentar el riesgo de cálculos renales y problemas cardiovasculares.
+                </div>
+
+                <h4>Dosis diaria recomendada:</h4>
+                <ul class="bullet-list">
+                    <li>1000 mg/día en adultos</li>
+                    <li>1200 mg/día en mujeres postmenopáusicas</li>
+                </ul>
+
+                <h4>Mejores formatos de suplemento:</h4>
+                <ul class="bullet-list">
+                    <li>Carbonato de calcio: Alta concentración de calcio, pero se absorbe mejor con las comidas</li>
+                    <li>Citrato de calcio: Mejor absorbido en cualquier momento del día, ideal para quienes tienen problemas digestivos</li>
+                </ul>
+
+                <div class="info-box info">
+                    <div class="info-box-title">💡 Consejo</div>
+                    No se recomienda suplementar más de 500 mg de calcio por toma, ya que el cuerpo no lo absorberá eficientemente.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proteins -->
+    <section id="proteinas" class="chapter">
+        <div class="container">
+            <div class="chapter-header">
+                <span class="chapter-number">Capítulo 07</span>
+                <h2 class="chapter-title">Proteínas</h2>
+                <p class="chapter-subtitle">Los bloques de construcción del cuerpo</p>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Por qué son importantes las proteínas?</h3>
+                <p>Las proteínas son esenciales para múltiples funciones en el organismo, entre ellas:</p>
+                <ul>
+                    <li><strong>Construcción y reparación de tejidos:</strong> Mantenimiento de músculos, piel y órganos.</li>
+                    <li><strong>Producción de enzimas y hormonas:</strong> Regulación de procesos metabólicos y hormonales.</li>
+                    <li><strong>Sistema inmunológico:</strong> Participación en la producción de anticuerpos.</li>
+                    <li><strong>Transporte de nutrientes:</strong> Forman parte de estructuras como la hemoglobina.</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3>Cantidad recomendada de proteína</h3>
+                <p>La cantidad de proteína necesaria varía según diversos factores como peso, edad, nivel de actividad física y objetivos individuales. Como referencia general:</p>
+                <ul class="bullet-list">
+                    <li>Personas sedentarias: 0,8 g de proteína por kg de peso corporal</li>
+                    <li>Personas activas o que buscan mantener masa muscular: 1,2 g/kg</li>
+                    <li>Deportistas o personas en fase de ganancia muscular: 1,5 g/kg o más</li>
+                </ul>
+                <p>Por ejemplo, una persona de 70 kg necesitaría entre 56 g (mínimo) y 105 g (para deportistas) de proteína al día, dependiendo de su actividad.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Aminoácidos esenciales y combinación de proteínas</h3>
+                <p>Las proteínas están formadas por aminoácidos, algunos de los cuales son esenciales porque el cuerpo no puede producirlos por sí mismo y deben obtenerse a través de la dieta.</p>
+                <p><strong>Los nueve aminoácidos esenciales son:</strong></p>
+                <div class="audience-grid" style="margin-top: 15px;">
+                    <div class="audience-item">Histidina</div>
+                    <div class="audience-item">Isoleucina</div>
+                    <div class="audience-item">Leucina</div>
+                    <div class="audience-item">Lisina</div>
+                    <div class="audience-item">Metionina</div>
+                    <div class="audience-item">Fenilalanina</div>
+                    <div class="audience-item">Treonina</div>
+                    <div class="audience-item">Triptófano</div>
+                    <div class="audience-item">Valina</div>
+                </div>
+                <p style="margin-top: 20px;">Las proteínas de origen animal contienen todos los aminoácidos esenciales en cantidades adecuadas, pero en la dieta vegana, muchas fuentes vegetales son proteínas incompletas, es decir, carecen de uno o más aminoácidos esenciales en cantidades suficientes. No obstante, es perfectamente posible obtener una proteína completa mediante la combinación de alimentos vegetales.</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Cómo combinar proteínas vegetales para un perfil completo</h3>
+                <p>Aunque no es necesario consumir aminoácidos complementarios en la misma comida, asegurarse de incluir variedad de alimentos en la dieta a lo largo del día es clave para garantizar un adecuado aporte de aminoácidos esenciales. Algunas combinaciones efectivas incluyen:</p>
+                
+                <div class="info-box success">
+                    <div class="info-box-title">✓ Legumbres + Cereales</div>
+                    Ejemplo: lentejas con arroz, garbanzos con pan integral, frijoles con maíz → Compensa la baja metionina de las legumbres con el alto contenido en metionina de los cereales.
+                </div>
+
+                <div class="info-box success">
+                    <div class="info-box-title">✓ Legumbres + Frutos secos o semillas</div>
+                    Ejemplo: hummus con tahini, lentejas con almendras, ensalada de garbanzos con semillas de calabaza → Complementa la lisina de las legumbres con la metionina de los frutos secos y semillas.
+                </div>
+
+                <div class="info-box success">
+                    <div class="info-box-title">✓ Cereales + Frutos secos o semillas</div>
+                    Ejemplo: avena con almendras, pan integral con mantequilla de cacahuete, quinoa con nueces → Aporta un equilibrio de aminoácidos esenciales.
+                </div>
+
+                <h4 style="margin-top: 25px;">Fuentes vegetales de proteína completa:</h4>
+                <div class="audience-grid">
+                    <div class="audience-item">Soja y derivados (tofu, tempeh, soja texturizada)</div>
+                    <div class="audience-item">Quinoa</div>
+                    <div class="audience-item">Trigo sarraceno</div>
+                    <div class="audience-item">Semillas de chía y cáñamo</div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Consecuencias de una dieta muy alta en proteínas</h3>
+                <p>El consumo excesivo de proteínas, especialmente a largo plazo, puede tener efectos negativos en la salud:</p>
+                <ul class="bullet-list">
+                    <li><strong>Mayor riesgo de enfermedad renal:</strong> Un consumo excesivo de proteínas puede aumentar la carga de trabajo de los riñones (Fontecha et al., 2021)</li>
+                    <li><strong>Pérdida de calcio y salud ósea:</strong> Algunas investigaciones sugieren que una ingesta elevada de proteínas podría aumentar la excreción de calcio en la orina (Calvez et al., 2012)</li>
+                    <li><strong>Estrés metabólico y aumento de peso:</strong> Un exceso de proteínas puede convertirse en glucosa o grasa (Antonio et al., 2016)</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠ Nota</div>
+                    Aunque una ingesta elevada de proteínas puede ser útil en algunos contextos (como el deporte de alto rendimiento), un consumo excesivo sin supervisión médica podría generar problemas de salud a largo plazo.
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Es necesario suplementar?</h3>
+                <p>En la mayoría de los casos, una alimentación vegana bien equilibrada proporciona suficiente proteína y aminoácidos esenciales sin necesidad de suplementos. Sin embargo, la suplementación con proteína en polvo puede ser útil en ciertos casos:</p>
+                <ul class="bullet-list">
+                    <li>Deportistas de alto rendimiento que requieren mayor ingesta proteica</li>
+                    <li>Personas con dificultades para alcanzar su ingesta diaria por restricciones dietéticas</li>
+                    <li>Personas en recuperación de lesiones o cirugías</li>
+                </ul>
+
+                <h4>Mejores suplementos de proteína vegana:</h4>
+                <ul class="bullet-list">
+                    <li>Proteína de soja: Perfil completo de aminoácidos</li>
+                    <li>Proteína de guisante: Alta biodisponibilidad y buena digestión</li>
+                    <li>Proteína de arroz: Puede combinarse con otras para mejorar el perfil de aminoácidos</li>
+                    <li>Mezcla de proteínas vegetales: Suelen incluir guisante, arroz y cáñamo para mejorar la absorción</li>
+                </ul>
+
+                <div class="info-box info">
+                    <div class="info-box-title">💡 Consejo</div>
+                    La clave no es solo la cantidad de proteína, sino la calidad y la combinación de fuentes para asegurar un perfil completo de aminoácidos esenciales.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zinc -->
+    <section id="zinc" class="chapter">
+        <div class="container">
+            <div class="chapter-header">
+                <span class="chapter-number">Capítulo 08</span>
+                <h2 class="chapter-title">Zinc</h2>
+                <p class="chapter-subtitle">El mineral del sistema inmunológico</p>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Por qué es importante el zinc?</h3>
+                <p>El zinc es un mineral esencial que desempeña un papel crucial en diversas funciones del organismo:</p>
+                <ul>
+                    <li><strong>Sistema inmunológico:</strong> Ayuda a combatir infecciones y favorece la cicatrización de heridas.</li>
+                    <li><strong>Síntesis de ADN y división celular:</strong> Es fundamental para el crecimiento y la reparación de tejidos.</li>
+                    <li><strong>Función neurológica y cognitiva:</strong> Influye en la memoria y el aprendizaje.</li>
+                    <li><strong>Metabolismo y actividad enzimática:</strong> Participa en más de 300 reacciones enzimáticas en el cuerpo.</li>
+                    <li><strong>Salud de la piel y el cabello:</strong> Es necesario para la regeneración celular y la producción de queratina.</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3>Consecuencias de la deficiencia</h3>
+                <ul class="bullet-list">
+                    <li>Mayor susceptibilidad a infecciones debido a un sistema inmunológico debilitado</li>
+                    <li>Pérdida de cabello y piel seca</li>
+                    <li>Retraso en la cicatrización de heridas</li>
+                    <li>Disminución del apetito y pérdida de peso</li>
+                    <li>Problemas de concentración y memoria</li>
+                    <li>Alteraciones en el sentido del gusto y el olfato</li>
+                </ul>
+                <div class="info-box info">
+                    <div class="info-box-title">💡 Dato importante</div>
+                    Las personas veganas pueden ser más propensas a la deficiencia de zinc, ya que algunas fuentes vegetales contienen fitatos, compuestos que reducen su absorción.
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Fuentes veganas de zinc</h3>
+                <p><em>Contenido por cada 100 g:</em></p>
+                <table class="food-table">
+                    <thead>
+                        <tr>
+                            <th>Alimento</th>
+                            <th>Zinc (mg)</th>
+                            <th>Alimento</th>
+                            <th>Zinc (mg)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Semillas de sésamo</td>
+                            <td>7,8</td>
+                            <td>Semillas de calabaza</td>
+                            <td>7,6</td>
+                        </tr>
+                        <tr>
+                            <td>Cacao en polvo</td>
+                            <td>6,8</td>
+                            <td>Anacardos</td>
+                            <td>5,6</td>
+                        </tr>
+                        <tr>
+                            <td>Avena</td>
+                            <td>3,6</td>
+                            <td>Nueces</td>
+                            <td>3,1</td>
+                        </tr>
+                        <tr>
+                            <td>Tofu firme</td>
+                            <td>2,0</td>
+                            <td>Garbanzos cocidos</td>
+                            <td>1,5</td>
+                        </tr>
+                        <tr>
+                            <td>Lentejas cocidas</td>
+                            <td>1,3</td>
+                            <td>Quinoa cocida</td>
+                            <td>1,1</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="info-box info" style="margin-top: 15px;"><strong>Fuente:</strong> USDA Food Data Central</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Cómo mejorar la absorción del zinc</h3>
+                <ul class="bullet-list">
+                    <li><strong>Remojar y germinar legumbres y cereales:</strong> Reduce el contenido de fitatos y mejora la absorción del zinc</li>
+                    <li><strong>Fermentación:</strong> Alimentos como el pan de masa madre disminuyen los fitatos y aumentan la disponibilidad del zinc</li>
+                    <li><strong>Consumir suficiente proteína:</strong> La presencia de aminoácidos azufrados en las proteínas vegetales ayuda a la absorción del zinc</li>
+                    <li><strong>Evitar el consumo excesivo de calcio y hierro en la misma comida:</strong> Estos minerales compiten por la absorción intestinal con el zinc</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Es necesario suplementar?</h3>
+                <p>Para la mayoría de las personas veganas, una dieta bien planificada con fuentes ricas en zinc es suficiente. Sin embargo, ciertos grupos pueden beneficiarse de la suplementación:</p>
+                <ul class="bullet-list">
+                    <li>Personas con dietas bajas en semillas, frutos secos y legumbres</li>
+                    <li>Personas con problemas de absorción intestinal (como enfermedad celíaca o enfermedad de Crohn)</li>
+                    <li>Mujeres embarazadas y lactantes, ya que tienen mayores requerimientos de zinc</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠ Precaución</div>
+                    Un exceso de zinc puede interferir con la absorción de otros minerales como el cobre, provocando desequilibrios nutricionales.
+                </div>
+
+                <h4>Dosis diaria recomendada:</h4>
+                <ul class="bullet-list">
+                    <li>Hombres adultos: 11 mg/día</li>
+                    <li>Mujeres adultas: 8 mg/día</li>
+                    <li>Mujeres embarazadas: 11 mg/día</li>
+                    <li>Mujeres lactantes: 12 mg/día</li>
+                </ul>
+
+                <h4>Mejores suplementos de zinc:</h4>
+                <ul class="bullet-list">
+                    <li>Picolinato de zinc: Alta biodisponibilidad y buena absorción</li>
+                    <li>Citrato de zinc: Bien tolerado por el estómago</li>
+                    <li>Gluconato de zinc: Opción accesible y efectiva</li>
+                </ul>
+
+                <div class="info-box info">
+                    <div class="info-box-title">💡 Consejo</div>
+                    No se recomienda suplementar más de 40 mg al día, ya que dosis altas pueden generar efectos adversos como náuseas, problemas digestivos y deficiencia de cobre.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Iodine -->
+    <section id="yodo" class="chapter">
+        <div class="container">
+            <div class="chapter-header">
+                <span class="chapter-number">Capítulo 09</span>
+                <h2 class="chapter-title">Yodo</h2>
+                <p class="chapter-subtitle">El mineral de la tiroides</p>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Por qué es importante el yodo?</h3>
+                <p>El yodo es un mineral esencial que desempeña un papel clave en la producción de hormonas tiroideas, fundamentales para:</p>
+                <ul>
+                    <li><strong>Regulación del metabolismo:</strong> Influye en el gasto energético y la temperatura corporal</li>
+                    <li><strong>Desarrollo neurológico:</strong> Especialmente crítico durante el embarazo y la infancia</li>
+                    <li><strong>Salud tiroidea:</strong> Previene trastornos como el hipotiroidismo y el bocio</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3>Consecuencias de la deficiencia</h3>
+                <ul class="bullet-list">
+                    <li>Hipotiroidismo (cansancio, aumento de peso, piel seca, sensibilidad al frío)</li>
+                    <li>Dificultades cognitivas y problemas de memoria</li>
+                    <li>Problemas en el desarrollo fetal y retraso mental en bebés si la madre tiene deficiencia durante el embarazo</li>
+                    <li>Aumento del tamaño de la glándula tiroides (bocio)</li>
+                </ul>
+                <div class="info-box info">
+                    <div class="info-box-title">💡 Dato importante</div>
+                    El riesgo de deficiencia de yodo es mayor en personas que no consumen productos del mar ni sal yodada, lo que incluye a muchas personas veganas.
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Fuentes veganas de yodo</h3>
+                <p><em>Contenido por cada 100 g:</em></p>
+                <table class="food-table">
+                    <thead>
+                        <tr>
+                            <th>Alimento</th>
+                            <th>Yodo (mcg)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Alga kombu seca</td>
+                            <td>2000-6000</td>
+                        </tr>
+                        <tr>
+                            <td>Alga nori seca</td>
+                            <td>232</td>
+                        </tr>
+                        <tr>
+                            <td>Alga wakame seca</td>
+                            <td>150-300</td>
+                        </tr>
+                        <tr>
+                            <td>Sal yodada</td>
+                            <td>76 por 1g de sal</td>
+                        </tr>
+                        <tr>
+                            <td>Arándanos rojos</td>
+                            <td>400</td>
+                        </tr>
+                        <tr>
+                            <td>Patatas horneadas con piel</td>
+                            <td>60</td>
+                        </tr>
+                        <tr>
+                            <td>Judías blancas cocidas</td>
+                            <td>32</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠ Atención</div>
+                    Las algas son una excelente fuente de yodo, pero algunas como el kombu pueden tener concentraciones demasiado altas, por lo que deben consumirse con moderación.
+                </div>
+                <p class="info-box info"><strong>Fuente:</strong> USDA Food Data Central</p>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Es necesario suplementar?</h3>
+                <p>En muchas dietas veganas, el consumo de yodo puede ser insuficiente si no se incluyen fuentes ricas en este mineral. Se recomienda:</p>
+                <ul class="bullet-list">
+                    <li>Uso regular de sal yodada, asegurando un consumo moderado de sodio</li>
+                    <li>Incluir algas en la dieta, pero evitando excesos, especialmente con kombu</li>
+                    <li>Tomar un suplemento si la ingesta dietética es baja, especialmente en embarazo y lactancia</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠ Precaución</div>
+                    Tanto la deficiencia como el exceso de yodo pueden afectar la función tiroidea. Se recomienda no superar los 1100 mcg/día sin supervisión médica.
+                </div>
+
+                <h4>Dosis diaria recomendada:</h4>
+                <ul class="bullet-list">
+                    <li>Adultos: 150 mcg/día</li>
+                    <li>Mujeres embarazadas: 220 mcg/día</li>
+                    <li>Mujeres lactantes: 290 mcg/día</li>
+                </ul>
+
+                <h4>Mejores suplementos de yodo:</h4>
+                <ul class="bullet-list">
+                    <li>Yoduro de potasio: Absorción efectiva y estable</li>
+                    <li>Extracto de algas (nori, wakame): Asegurando dosis controladas</li>
+                    <li>Multivitamínicos veganos con yodo: Buena opción si ya se suplementan otros nutrientes esenciales</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Magnesium -->
+    <section id="magnesio" class="chapter">
+        <div class="container">
+            <div class="chapter-header">
+                <span class="chapter-number">Capítulo 10</span>
+                <h2 class="chapter-title">Magnesio</h2>
+                <p class="chapter-subtitle">El mineral de la energía y la relajación</p>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Por qué es importante el magnesio?</h3>
+                <p>El magnesio es un mineral esencial que participa en más de 300 reacciones enzimáticas en el cuerpo. Algunas de sus funciones principales incluyen:</p>
+                <ul>
+                    <li><strong>Producción de energía:</strong> Es clave en la síntesis de ATP, la principal fuente de energía celular</li>
+                    <li><strong>Salud muscular y nerviosa:</strong> Regula la función de los músculos y el sistema nervioso</li>
+                    <li><strong>Síntesis de proteínas y ADN:</strong> Fundamental para la regeneración celular</li>
+                    <li><strong>Salud ósea:</strong> Junto con el calcio y la vitamina D, mantiene la densidad ósea</li>
+                    <li><strong>Regulación del azúcar en sangre:</strong> Mejora la sensibilidad a la insulina</li>
+                    <li><strong>Reducción del estrés y mejora del sueño:</strong> Relaja el sistema nervioso y ayuda a reducir la ansiedad</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3>Consecuencias de la deficiencia</h3>
+                <ul class="bullet-list">
+                    <li>Calambres y debilidad muscular</li>
+                    <li>Fatiga y disminución del rendimiento físico</li>
+                    <li>Insomnio y dificultad para relajarse</li>
+                    <li>Aumento del estrés y ansiedad</li>
+                    <li>Ritmo cardíaco irregular</li>
+                    <li>Migrañas y dolores de cabeza frecuentes</li>
+                    <li>Hipertensión y riesgo de enfermedades cardiovasculares</li>
+                </ul>
+                <div class="info-box info">
+                    <div class="info-box-title">💡 Dato importante</div>
+                    El déficit de magnesio es relativamente común en la población general debido a dietas bajas en alimentos ricos en este mineral y al consumo de ultraprocesados.
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Fuentes veganas de magnesio</h3>
+                <p><em>Contenido por cada 100 g:</em></p>
+                <table class="food-table">
+                    <thead>
+                        <tr>
+                            <th>Alimento</th>
+                            <th>Magnesio (mg)</th>
+                            <th>Alimento</th>
+                            <th>Magnesio (mg)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Semillas de calabaza</td>
+                            <td>534</td>
+                            <td>Cacao en polvo sin azúcar</td>
+                            <td>499</td>
+                        </tr>
+                        <tr>
+                            <td>Semillas de chía</td>
+                            <td>335</td>
+                            <td>Anacardos</td>
+                            <td>292</td>
+                        </tr>
+                        <tr>
+                            <td>Almendras</td>
+                            <td>268</td>
+                            <td>Avena</td>
+                            <td>177</td>
+                        </tr>
+                        <tr>
+                            <td>Nueces</td>
+                            <td>158</td>
+                            <td>Legumbres</td>
+                            <td>120-140</td>
+                        </tr>
+                        <tr>
+                            <td>Espinacas cocidas</td>
+                            <td>87</td>
+                            <td>Quinoa cocida</td>
+                            <td>64</td>
+                        </tr>
+                        <tr>
+                            <td>Aguacate</td>
+                            <td>29</td>
+                            <td>Plátano</td>
+                            <td>27</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="info-box info" style="margin-top: 15px;"><strong>Fuente:</strong> USDA Food Data Central</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Cómo mejorar la absorción del magnesio</h3>
+                <ul class="bullet-list">
+                    <li><strong>Evitar el exceso de calcio y fósforo:</strong> Grandes cantidades de calcio o refrescos con fósforo pueden reducir la absorción de magnesio</li>
+                    <li><strong>Reducir el consumo de ultraprocesados y azúcar:</strong> Estos alimentos pueden aumentar la eliminación de magnesio a través de la orina</li>
+                    <li><strong>Cocinar al vapor en lugar de hervir:</strong> La cocción en agua puede provocar la pérdida de magnesio en los vegetales</li>
+                    <li><strong>Consumirlo junto con vitamina B6:</strong> La vitamina B6 ayuda a aumentar la absorción y retención del magnesio en el organismo</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Es necesario suplementar?</h3>
+                <p>Para la mayoría de las personas, una dieta rica en frutos secos, semillas y vegetales de hoja verde es suficiente para alcanzar los niveles adecuados de magnesio. Sin embargo, puede ser recomendable suplementar en los siguientes casos:</p>
+                <ul class="bullet-list">
+                    <li>Personas con estrés crónico o ansiedad elevada</li>
+                    <li>Deportistas con alta demanda muscular</li>
+                    <li>Personas con problemas digestivos que dificultan la absorción (enfermedad de Crohn, celiaquía)</li>
+                    <li>Individuos con migrañas frecuentes o hipertensión</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠ Precaución</div>
+                    Un exceso de magnesio por suplementos puede causar diarrea, náuseas y calambres intestinales.
+                </div>
+
+                <h4>Dosis diaria recomendada:</h4>
+                <ul class="bullet-list">
+                    <li>Hombres adultos: 400-420 mg/día</li>
+                    <li>Mujeres adultas: 310-320 mg/día</li>
+                    <li>Mujeres embarazadas: 350-360 mg/día</li>
+                </ul>
+
+                <h4>Mejores suplementos de magnesio:</h4>
+                <ul class="bullet-list">
+                    <li>Citrato de magnesio: Alta absorción, ideal para problemas musculares y estrés</li>
+                    <li>Glicinato de magnesio: Suave para el estómago, recomendado para ansiedad y sueño</li>
+                    <li>Treonato de magnesio: Cruza la barrera hematoencefálica, útil para función cognitiva</li>
+                    <li>Óxido de magnesio: Menos absorbible, pero efectivo para el estreñimiento</li>
+                </ul>
+
+                <div class="info-box info">
+                    <div class="info-box-title">💡 Consejo</div>
+                    No se recomienda suplementar más de 350 mg/día sin supervisión médica.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Selenium -->
+    <section id="selenio" class="chapter">
+        <div class="container">
+            <div class="chapter-header">
+                <span class="chapter-number">Capítulo 11</span>
+                <h2 class="chapter-title">Selenio</h2>
+                <p class="chapter-subtitle">El mineral antioxidante</p>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Por qué es importante el selenio?</h3>
+                <p>El selenio es un mineral traza esencial que desempeña un papel crucial en diversas funciones del organismo:</p>
+                <ul>
+                    <li><strong>Antioxidante potente:</strong> Forma parte de la enzima glutatión peroxidasa, que protege las células del daño oxidativo</li>
+                    <li><strong>Salud tiroidea:</strong> Es necesario para la conversión de la hormona tiroidea T4 en su forma activa, T3</li>
+                    <li><strong>Sistema inmunológico:</strong> Contribuye a la defensa contra infecciones y regula la inflamación</li>
+                    <li><strong>Salud cardiovascular:</strong> Ayuda a reducir la inflamación y el riesgo de enfermedades del corazón</li>
+                    <li><strong>Salud reproductiva:</strong> Importante para la fertilidad tanto en hombres como en mujeres</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h3>Consecuencias de la deficiencia</h3>
+                <ul class="bullet-list">
+                    <li>Mayor susceptibilidad a infecciones debido a una función inmune debilitada</li>
+                    <li>Fatiga crónica y debilidad muscular</li>
+                    <li>Alteraciones en la función tiroidea, aumentando el riesgo de hipotiroidismo</li>
+                    <li>Problemas neurológicos, como dificultad para concentrarse y deterioro cognitivo</li>
+                    <li>Mayor riesgo de enfermedades cardiovasculares e inflamación</li>
+                </ul>
+                <div class="info-box info">
+                    <div class="info-box-title">💡 Dato importante</div>
+                    El selenio se encuentra en concentraciones variables en los suelos, por lo que su contenido en los alimentos vegetales depende del lugar donde se cultiven.
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Fuentes veganas de selenio</h3>
+                <p><em>Contenido por cada 100 g:</em></p>
+                <table class="food-table">
+                    <thead>
+                        <tr>
+                            <th>Alimento</th>
+                            <th>Selenio (mcg)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nueces de Brasil</td>
+                            <td>1917</td>
+                        </tr>
+                        <tr>
+                            <td>Semillas de girasol</td>
+                            <td>79</td>
+                        </tr>
+                        <tr>
+                            <td>Semillas de chía</td>
+                            <td>55</td>
+                        </tr>
+                        <tr>
+                            <td>Avena</td>
+                            <td>34</td>
+                        </tr>
+                        <tr>
+                            <td>Champiñones</td>
+                            <td>18</td>
+                        </tr>
+                        <tr>
+                            <td>Arroz integral cocido</td>
+                            <td>10</td>
+                        </tr>
+                        <tr>
+                            <td>Espárragos</td>
+                            <td>5</td>
+                        </tr>
+                        <tr>
+                            <td>Lentejas cocidas</td>
+                            <td>6</td>
+                        </tr>
+                        <tr>
+                            <td>Garbanzos cocidos</td>
+                            <td>3</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠ Atención</div>
+                    Las nueces de Brasil son la fuente más concentrada de selenio, pero debido a su alto contenido, se recomienda no consumir más de 2-3 nueces por día para evitar una sobredosis.
+                </div>
+                <p class="info-box info"><strong>Fuente:</strong> USDA Food Data Central</p>
+            </div>
+
+            <div class="content-card">
+                <h3>¿Es necesario suplementar?</h3>
+                <p>Para la mayoría de las personas, el consumo ocasional de nueces de Brasil, semillas y cereales integrales es suficiente para cubrir las necesidades de selenio. Sin embargo, puede ser necesario suplementar en los siguientes casos:</p>
+                <ul class="bullet-list">
+                    <li>Personas que no consumen regularmente fuentes de selenio como nueces de Brasil o semillas</li>
+                    <li>Personas con problemas de absorción intestinal o dietas muy restrictivas</li>
+                    <li>Individuos con trastornos de la tiroides, ya que el selenio juega un papel clave en la producción de hormonas tiroideas</li>
+                </ul>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠ Precaución</div>
+                    Un exceso de selenio puede causar toxicidad, con síntomas como caída del cabello, uñas quebradizas, mal aliento con olor a ajo y problemas neurológicos.
+                </div>
+
+                <h4>Dosis diaria recomendada:</h4>
+                <ul class="bullet-list">
+                    <li>Adultos: 55 mcg/día</li>
+                    <li>Mujeres embarazadas: 60 mcg/día</li>
+                    <li>Mujeres lactantes: 70 mcg/día</li>
+                </ul>
+
+                <h4>Mejores suplementos de selenio:</h4>
+                <ul class="bullet-list">
+                    <li>Selenometionina: Alta biodisponibilidad, bien absorbido por el organismo</li>
+                    <li>Selenito de sodio: Menor biodisponibilidad, pero efectivo</li>
+                    <li>Multivitamínicos veganos con selenio: Buena opción si se suplementan otros nutrientes esenciales</li>
+                </ul>
+
+                <div class="info-box info">
+                    <div class="info-box-title">💡 Consejo</div>
+                    No se recomienda suplementar más de 400 mcg/día, ya que puede causar toxicidad (selenosis).
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practical Strategies -->
+    <section id="estrategias" class="chapter">
+        <div class="container">
+            <div class="chapter-header">
+                <span class="chapter-number">Capítulo 12</span>
+                <h2 class="chapter-title">Estrategias prácticas</h2>
+                <p class="chapter-subtitle">Resumen para una suplementación vegana efectiva</p>
+            </div>
+
+            <div class="content-card">
+                <h3>Checklist de suplementación vegana</h3>
+                <p>A continuación, se presenta un resumen con los puntos clave para asegurar una nutrición vegana óptima:</p>
+                
+                <div class="summary-grid" style="margin-top: 30px;">
+                    <div class="summary-card">
+                        <div class="summary-icon">💊</div>
+                        <h4>Vitamina B12</h4>
+                        <p>Tomar un suplemento regularmente, al menos 1000 mcg dos veces por semana o 50 mcg diarios.</p>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">🌿</div>
+                        <h4>Omega-3 (DHA/EPA)</h4>
+                        <p>Consumir semillas de lino, chía o nueces a diario y considerar un suplemento de DHA/EPA derivado de algas.</p>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">💪</div>
+                        <h4>Proteínas</h4>
+                        <p>Incluir legumbres, cereales integrales y frutos secos para asegurar un perfil completo de aminoácidos esenciales.</p>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">🩸</div>
+                        <h4>Hierro</h4>
+                        <p>Consumir fuentes ricas en hierro junto con vitamina C para mejorar su absorción y evitar café o té en las comidas.</p>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">☀️</div>
+                        <h4>Calcio y Vitamina D</h4>
+                        <p>Elegir bebidas vegetales fortificadas y exponerse al sol con moderación o suplementar en los meses de invierno.</p>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">🧂</div>
+                        <h4>Yodo</h4>
+                        <p>Usar sal yodada o incluir algas en la dieta con moderación.</p>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">🥜</div>
+                        <h4>Zinc y Selenio</h4>
+                        <p>Consumir semillas, frutos secos y legumbres para asegurar su ingesta adecuada.</p>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">🍃</div>
+                        <h4>Magnesio</h4>
+                        <p>Incorporar fuentes como frutos secos, semillas, legumbres y cereales integrales.</p>
+                    </div>
+                </div>
+
+                <div class="info-box success" style="margin-top: 30px;">
+                    <div class="info-box-title">✓ Suplementación consciente</div>
+                    Evitar suplementos innecesarios y basar las decisiones en análisis de sangre y recomendaciones de profesionales.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Myths Section -->
+    <section id="mitos" class="myths-section">
+        <div class="container">
+            <div class="chapter-header">
+                <span class="chapter-number">Capítulo 13</span>
+                <h2 class="chapter-title">Mitos y realidades</h2>
+                <p class="chapter-subtitle">Desmontando creencias erróneas sobre la suplementación vegana</p>
+            </div>
+
+            <div class="myth-card">
+                <div class="myth-icon">❌</div>
+                <div class="myth-content">
+                    <h4>"Si como variado, no necesito B12"</h4>
+                    <p><strong style="color: var(--primary);">→ FALSO.</strong> Ningún alimento vegetal contiene B12 de forma natural en cantidades suficientes. Es imprescindible suplementarla.</p>
+                </div>
+            </div>
+
+            <div class="myth-card">
+                <div class="myth-icon">❌</div>
+                <div class="myth-content">
+                    <h4>"Las proteínas vegetales son incompletas"</h4>
+                    <p><strong style="color: var(--primary);">→ FALSO.</strong> Se pueden obtener todos los aminoácidos esenciales combinando fuentes vegetales a lo largo del día.</p>
+                </div>
+            </div>
+
+            <div class="myth-card">
+                <div class="myth-icon">❌</div>
+                <div class="myth-content">
+                    <h4>"La soja afecta las hormonas"</h4>
+                    <p><strong style="color: var(--primary);">→ FALSO.</strong> Los fitoestrógenos de la soja no tienen el mismo efecto que los estrógenos humanos y su consumo es seguro en cantidades normales.</p>
+                </div>
+            </div>
+
+            <div class="myth-card">
+                <div class="myth-icon">❌</div>
+                <div class="myth-content">
+                    <h4>"No se puede obtener suficiente calcio sin lácteos"</h4>
+                    <p><strong style="color: var(--primary);">→ FALSO.</strong> Existen muchas fuentes vegetales de calcio y alimentos fortificados que pueden cubrir las necesidades diarias.</p>
+                </div>
+            </div>
+
+            <div class="myth-card">
+                <div class="myth-icon">❌</div>
+                <div class="myth-content">
+                    <h4>"Las dietas veganas son bajas en hierro"</h4>
+                    <p><strong style="color: var(--primary);">→ FALSO.</strong> Existen muchas fuentes vegetales de hierro, y su absorción mejora cuando se combina con vitamina C.</p>
+                </div>
+            </div>
+
+            <div class="myth-card">
+                <div class="myth-icon">❌</div>
+                <div class="myth-content">
+                    <h4>"El omega-3 solo se obtiene del pescado"</h4>
+                    <p><strong style="color: var(--primary);">→ FALSO.</strong> El cuerpo puede convertir ALA de semillas y frutos secos en DHA y EPA, aunque en menor proporción, por lo que un suplemento de algas puede ser útil.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section id="conclusion" class="conclusion-section">
+        <div class="container conclusion-content">
+            <h2>Recapitulación y mensaje final</h2>
+            <p>Este ebook ha ofrecido una guía completa sobre la suplementación vegana, desmontando mitos y proporcionando estrategias basadas en la evidencia científica.</p>
+
+            <h3 style="margin: 30px 0 20px;">Claves para una alimentación vegana saludable:</h3>
+            <ul class="key-points">
+                <li>Una dieta vegana bien planificada puede ser saludable y completa, siempre que se cubran los nutrientes esenciales.</li>
+                <li>La suplementación estratégica ayuda a evitar deficiencias y mantener un estado óptimo de salud.</li>
+                <li>Incluir una variedad de alimentos naturales y fortificados asegura un buen equilibrio nutricional.</li>
+                <li>Optar por una alimentación basada en plantas no solo beneficia la salud, sino también al planeta y a los animales.</li>
+            </ul>
+
+            <div class="info-box" style="background: rgba(255,255,255,0.2); border: none; text-align: left; margin: 30px 0;">
+                <div class="info-box-title" style="color: white;">📋 Recomendación final</div>
+                <p style="color: rgba(255,255,255,0.95); margin-top: 10px;">Siempre es recomendable realizar análisis de sangre periódicos y consultar con un profesional de la salud para ajustar la dieta y la suplementación a las necesidades individuales.</p>
+            </div>
+
+            <p style="margin-top: 30px; font-size: 1rem; opacity: 0.9;">
+                Conviene recordar que una dieta omnívora no es sinónimo automático de dieta equilibrada, del mismo modo que una dieta vegana no es deficitaria por definición. Bien planificada puede ser excelente. En la práctica, muchas personas que siguen una alimentación basada en plantas tienden a informarse más sobre nutrición, revisar etiquetas, planificar sus ingestas y prestar mayor atención a posibles déficits, precisamente porque este patrón dietético suele estar más cuestionado socialmente.
+            </p>
+            <p style="margin-top: 20px; font-size: 1rem; opacity: 0.9;">
+                En cambio, muchas dietas omnívoras consideradas "normales" pueden presentar una calidad nutricional baja, con exceso de ultraprocesados y una ingesta insuficiente de fibra, legumbres, fruta, verdura o ciertos micronutrientes, sin que ello genere la misma preocupación. Por este motivo, las analíticas periódicas, la educación nutricional y la suplementación cuando esté indicada no deberían entenderse como una recomendación exclusiva para personas veganas, sino como una práctica responsable y útil para cualquier persona, independientemente del tipo de dieta que siga.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-author">María Lencina Tomás</p>
+        <p class="footer-title">Dietista especializada en nutrición basada en plantas | Formación en Bioquímica</p>
+        <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.6;">Suplementación Vegana: Todo lo que necesitas saber</p>
+    </footer>
+
+</body>
+</html>
